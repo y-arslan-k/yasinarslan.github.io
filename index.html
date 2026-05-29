@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasin Arslan — Connect</title>
+<meta name="description" content="Yasin Arslan, Postdoctoral Researcher, Karolinska Institutet. Connect across KI, LinkedIn, X, and ORCID.">
+<meta name="theme-color" content="#4F0433">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#4F0433;
+    --plum-soft:#7a1a5a;
+    --cream:#F4EFE6;
+    --cream-2:#ECE4D6;
+    --ink:#241a20;
+    --ink-soft:#5e515a;
+    --line:rgba(79,4,51,.14);
+    --card:#fbf8f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:clamp(1.5rem,5vw,4rem) 1.25rem;
+    position:relative;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* atmospheric background */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(79,4,51,.10), transparent 55%),
+      radial-gradient(100% 70% at -10% 110%, rgba(176,141,87,.12), transparent 55%);
+  }
+  /* subtle grain */
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  }
+  .card-wrap{
+    position:relative;z-index:1;
+    width:100%;max-width:460px;
+    display:flex;flex-direction:column;
+  }
+
+  /* header */
+  header{text-align:center;margin-bottom:2.2rem}
+  .avatar{
+    width:108px;height:108px;border-radius:50%;
+    margin:0 auto 1.3rem;
+    object-fit:cover;
+    border:3px solid var(--cream);
+    box-shadow:0 0 0 1.5px var(--plum), 0 14px 30px -12px rgba(79,4,51,.45);
+    background:var(--cream-2);
+    opacity:0;animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .name{
+    font-family:"Fraunces",serif;
+    font-weight:500;
+    font-size:clamp(2.1rem,8vw,2.75rem);
+    letter-spacing:-.01em;
+    line-height:1.02;
+    color:var(--plum);
+    opacity:0;animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .role{
+    font-size:.95rem;font-weight:500;
+    margin-top:.6rem;color:var(--ink);
+    opacity:0;animation:rise .7s .18s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .affil{
+    font-family:"Fraunces",serif;font-style:italic;
+    font-size:.92rem;color:var(--ink-soft);margin-top:.2rem;
+    opacity:0;animation:rise .7s .24s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .rule{
+    width:42px;height:2px;background:var(--plum);
+    margin:1.25rem auto 0;border-radius:2px;
+    opacity:0;animation:rise .7s .3s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+
+  /* links */
+  .links{display:flex;flex-direction:column;gap:.7rem}
+  a.link{
+    display:flex;align-items:center;gap:1rem;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:.95rem 1.1rem;
+    text-decoration:none;color:var(--ink);
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 18px -14px rgba(79,4,51,.5);
+    transition:transform .22s cubic-bezier(.2,.7,.2,1), border-color .22s, box-shadow .22s, background .22s;
+    opacity:0;transform:translateY(12px);
+    animation:rise .6s forwards;
+  }
+  a.link:nth-of-type(1){animation-delay:.36s}
+  a.link:nth-of-type(2){animation-delay:.44s}
+  a.link:nth-of-type(3){animation-delay:.52s}
+  a.link:nth-of-type(4){animation-delay:.60s}
+  a.link:nth-of-type(5){animation-delay:.68s}
+  a.link:hover,a.link:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--plum);
+    background:#fff;
+    box-shadow:0 14px 28px -16px rgba(79,4,51,.55);
+    outline:none;
+  }
+  .ico{
+    flex:0 0 42px;height:42px;border-radius:11px;
+    display:grid;place-items:center;
+    background:var(--plum);color:var(--cream);
+    transition:transform .22s;
+  }
+  a.link:hover .ico{transform:scale(1.06) rotate(-3deg)}
+  .ico svg{width:21px;height:21px;display:block}
+  .meta{display:flex;flex-direction:column;min-width:0}
+  .meta .t{font-weight:600;font-size:1rem;line-height:1.2}
+  .meta .s{font-size:.8rem;color:var(--ink-soft);margin-top:.12rem;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .arrow{
+    margin-left:auto;flex:0 0 auto;color:var(--plum-soft);
+    transition:transform .22s;opacity:.65;
+  }
+  a.link:hover .arrow{transform:translateX(4px);opacity:1}
+  .arrow svg{width:18px;height:18px;display:block}
+
+  footer{
+    text-align:center;margin-top:2rem;
+    font-size:.78rem;color:var(--ink-soft);
+    opacity:0;animation:rise .7s .8s forwards;
+  }
+  footer a{color:var(--plum);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+  <div class="card-wrap">
+    <header>
+      <!-- Swap src for a hosted headshot if you like; falls back to KI profile image -->
+      <img class="avatar" src="https://ki.se/profile-image/yasin-arslan" alt="Yasin Arslan"
+           onerror="this.style.display='none'">
+      <h1 class="name">Yasin Arslan</h1>
+      <p class="role">Postdoctoral Researcher · Neuroscience</p>
+      <p class="affil">Karolinska Institutet — Klingberg Group</p>
+      <div class="rule"></div>
+    </header>
+
+    <nav class="links">
+      <a class="link" href="https://ki.se/en/people/yasin-arslan" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>
+        </span>
+        <span class="meta"><span class="t">KI Profile</span><span class="s">Karolinska Institutet · research & contact</span></span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="link" href="https://www.linkedin.com/in/yasin-arslan-211522200" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8.25h4V24h-4V8.25zM8 8.25h3.83v2.15h.05c.53-1 1.84-2.15 3.79-2.15 4.05 0 4.8 2.67 4.8 6.14V24h-4v-6.86c0-1.64-.03-3.74-2.28-3.74-2.28 0-2.63 1.78-2.63 3.62V24H8V8.25z"/></svg>
+        </span>
+        <span class="meta"><span class="t">LinkedIn</span><span class="s">Professional network</span></span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="link" href="https://x.com/ysn_arl" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>
+        </span>
+        <span class="meta"><span class="t">X / Twitter</span><span class="s">@ysn_arl</span></span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="link" href="https://orcid.org/0000-0002-8455-4515" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zM78.6 70.5c-5.5 0-9.9-4.5-9.9-9.9s4.4-9.9 9.9-9.9 9.9 4.5 9.9 9.9-4.4 9.9-9.9 9.9zM194.5 132.8c0 31.5-25.1 39.9-44.6 39.9h-25.5V79.1h25.5c19.5 0 44.6 8.4 44.6 39.9v13.8zm-15.7-13.8c0-20.4-14.9-26-30-26h-9.4v66.5h9.4c15.1 0 30-5.6 30-26v-14.5z"/></svg>
+        </span>
+        <span class="meta"><span class="t">ORCID</span><span class="s">0000-0002-8455-4515</span></span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="link" href="mailto:yasin.arslan@ki.se">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </span>
+        <span class="meta"><span class="t">Email</span><span class="s">yasin.arslan@ki.se</span></span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </nav>
+
+    <footer>
+      Scanned from my poster? Glad you're here. · <a href="https://ki.se/en/neuro" target="_blank" rel="noopener">Dept. of Neuroscience</a>
+    </footer>
+  </div>
+</body>
+</html>
